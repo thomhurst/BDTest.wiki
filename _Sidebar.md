@@ -21,3 +21,4 @@
  * [Generating Reports](Reports)
  * [Example Reports](Example-Reports)
  * [Persistent Data](Persistent-Data)
+ * [Collecting Setup or Teardown Output](Collecting-Setup-or-Teardown-Output)
