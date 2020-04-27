@@ -15,6 +15,7 @@ BDTest is written in .NET Standard - So should work for .NET Framework and .NET 
 
  * Fast Test Execution
  * Clean and Organised Tests
+ * Tests That Are Clear, Concise and Make Sense
  * Tests That Follow Business Acceptance Criteria
  * Plain Human Readable Test Reports
 
