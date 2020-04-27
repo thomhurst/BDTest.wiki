@@ -19,4 +19,5 @@
 
 ### Reports
  * [Generating Reports](Reports)
+ * [Example Reports](Example-Reports)
  * [Persistent Data](Persistent-Data)
