@@ -1,4 +1,4 @@
-# Overview
+# Navigation
 ### [About](Home)
 ## Setup
 ### How to Setup
