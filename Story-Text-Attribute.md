@@ -3,9 +3,9 @@ The `[StoryText]` attribute is designed for outputting a human readable descript
 Annotate your test classes with a `[StoryText]` attribute
 
 ```csharp
-[Story(AsA = "test User",
-    IWant = "to Test",
-    SoThat = "things Work")]
+[Story(AsA = "test user",
+    IWant = "to test",
+    SoThat = "things work")]
 public class MyTests : BDTestBase
 {
     ...
