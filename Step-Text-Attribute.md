@@ -1,4 +1,4 @@
-The [StepText] is designed for outputting a human readable description of what a step is doing.
+The `[StepText]` attribute is designed for outputting a human readable description of what a step is doing.
 
 Annotate your steps/methods with a `[StepText]` attribute and write a description of that step
 
