@@ -9,8 +9,8 @@
 
 ### Writing Tests
  * [Creating a high level test](Creating-a-high-level-test)
- * [Asynchronous Steps](Asynchronous-Steps)
  * [Test Context Setup](Test-Context-Setup)
+ * [Asynchronous Steps](Asynchronous-Steps)
  * Test Attributes
    * [Story Text](Story-Text-Attribute)
    * [Scenario Text](Scenario-Text-Attribute)
