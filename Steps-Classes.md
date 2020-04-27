@@ -39,7 +39,22 @@ If these were defined as fields, every test would be sharing the same context. S
 public abstract class MyTestBase : NUnitBDTestBase<MyTestContext>
     {
         // Make sure these steps are properties with getters - Not fields. They should be constructed each time with the relevant context!
-        public MyStepClass Steps => new MyStepClass(Context);
-        public MyAssertionStepClass Assertions => new MyAssertionStepClass(Context);
+        public AccountSteps AccountSteps => new AccountSteps(Context);
+        public AccountAssertions AccountAssertions => new AccountAssertions(Context);
+
+        public HttpAssertions HttpAssertions => new HttpAssertions(Context);
     }
+```
+
+### Using These in your Tests
+
+```csharp
+        [Test]
+        [ScenarioText("Create an account returns OK")]
+        public async Task CreateAccountSuccessfully()
+        {
+            await When(() => AccountSteps.CreateAnAccount())
+                .Then(() => HttpAssertions.TheHttpStatusCodeIs(HttpStatusCode.OK))
+                .BDTestAsync();
+        }
 ```
