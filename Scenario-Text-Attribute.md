@@ -1,4 +1,4 @@
-The `[ScenarioText]` is designed for outputting a human readable description of what a test is doing.
+The `[ScenarioText]` attribute is designed for outputting a human readable description of what a test is doing.
 
 Annotate your tests with a `[ScenarioText]` attribute and write a description of that test.
 
