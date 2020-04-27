@@ -1,5 +1,5 @@
 # Overview
-### [About](About)
+### [About](Home)
 ## Setup
 ### How to Setup
 
