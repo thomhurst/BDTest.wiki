@@ -1,4 +1,4 @@
-Steps can be organised into relevant classes, which take your `TestContext` object in their constructor. This allows your steps to manipulate your context for that test.
+Steps can be organised into relevant classes, which take your `TestContext` object in their constructor. This allows your steps to manipulate your context for that test. For example, you might store a `HttpRequest` and a `HttpResponse`, a step might execute that request. You want to then store the `HttpResponse` in that context, so that you can assert on it later.
 
 An example steps class, complete with `StepText` attribute:
 
