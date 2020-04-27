@@ -21,6 +21,8 @@ BDTest is written in .NET Standard - So should work for .NET Framework and .NET 
 
 The purpose of this framework is to write tests in a behaviour driven manner. This involves `Given`, `When`, `Then`. This makes it clear what the test is doing and what it is asserting. It is also business acceptance style language.
 
+It is also to make tests fast, allowing automatic test context construction without worry of sharing or leaking state to other tests, which in turn should allow full parallelisation.
+
 One of the biggest benefits is that it produces a human-readable report that doesn't require the knowledge of code to be able to interpret.
 
 Please use the sidebar in this wiki to explore the concepts and see how to get setup.
