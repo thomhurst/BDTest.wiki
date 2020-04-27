@@ -11,7 +11,11 @@
  * [Creating a high level test](Creating-a-high-level-test)
  * [Asynchronous Steps](Asynchronous-Steps)
  * [Test Context Setup](Test-Context-Setup)
- * [Test Attributes](Test-Attributes)
+ * Test Attributes
+   * [Story Text](Story-Text-Attribute)
+   * [Scenario Text](Scenario-Text-Attribute)
+   * [Step Text](Step-Text-Attribute)
+   * [Test Information](Test-Information-Attribute)
 
 ### Reports
  * [Generating Reports](Reports)
