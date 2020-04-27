@@ -3,7 +3,7 @@
 There is a property which can be accessed statically:
 
 ```csharp
-	BDTestSettings.Debug.ShouldSkipWhenStep = true;
+BDTestSettings.Debug.ShouldSkipWhenStep = true;
 ```
 
 This, by default, is set to false. This is your standard test execution.
