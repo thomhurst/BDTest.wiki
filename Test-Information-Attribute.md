@@ -1,4 +1,4 @@
-The [TestInformation] attribute is designed for including extra relevant bits of information in the test report.
+The `[TestInformation]` attribute is designed for including extra relevant bits of information in the test report.
 
 This attribute can be used as is, or inherited. It takes a string, and this will be output on the generated report.
 
