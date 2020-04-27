@@ -11,4 +11,10 @@ The examples below will use attributes (such as `[Test]`) from NUnit.
 
 BDTest is written in .NET Standard - So should work for .NET Framework and .NET Core
 
+#### Purpose
+
+The purpose of this framework is to write tests in a behaviour driven manner. This involves `Given`, `When`, `Then`. This makes it clear what the test is doing and what it is asserting. It is also business acceptance style language.
+
+One of the biggest benefits is that it produces a human-readable report that doesn't require the knowledge of code to be able to interpret.
+
 Please use the sidebar in this wiki to explore the concepts and see how to get setup.
