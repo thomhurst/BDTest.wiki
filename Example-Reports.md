@@ -1,3 +1,14 @@
+### HTML
+
+#### By Story
+
+In your output directory after your tests have finished:
+> BDTest - Report - By Story - {timestamp}.html
+
+#### All Scenarios
+
+In your output directory after your tests have finished:
+> BDTest - Report - All Scenarios - {timestamp}.html
 
 ### Json
 
@@ -261,15 +272,3 @@ In your output directory after your tests have finished:
 ```
 </p>
 </details>
-
-### HTML
-
-#### By Story
-
-In your output directory after your tests have finished:
-> BDTest - Report - By Story - {timestamp}.html
-
-#### All Scenarios
-
-In your output directory after your tests have finished:
-> BDTest - Report - All Scenarios - {timestamp}.html
