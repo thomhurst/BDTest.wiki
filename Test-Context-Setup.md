@@ -8,33 +8,16 @@ Simply pass BDTest your context type as a generic argument using one of the opti
 
 (`TestContext` below is an example class. You pass in the type of your specific context object to these generic classes/methods.)
 
-For either of these methods, your TestContext should have a public constructor with 0 parameters. Otherwise, check out the source code for ContextBDTestBase or NUnitBDTestBase to set up your own automatic context injector with extra construction logic.
+For either of these methods, your TestContext should have a public constructor with 0 parameters. Otherwise, check out the source code for NUnitBDTestBase to set up your own automatic context injector with extra construction logic.
 
-#### ContextBDTestBase
+#### NUnit
 
-Instead of extending from `BDTestBase` extend from `ContextBDTestBase<>` and pass the type of your Context.
+Instead of extending from `BDTestBase` extend from `NUnitBDTestBase<>` and pass the type of your Context.
 Your context will be constructed for each test independently.
 
 Access this using the `Context` property. See below for example.
 
-```csharp
-    public class TestsUsingBaseWithContext : ContextBDTestBase<TestContext>
-    {
-        [Test]
-        public void Test1()
-        {
-            Given(() => Action1(Context))
-                .When(() => Action2(Context))
-                .Then(() => Action3(Context))
-                .BDTest();
-        }
-    }
-```
-
-#### NUnit
-
-Instead of extending from `ContextBDTestBase<>` extend from `NUnitBDTestBase<>` and pass the type of your Context.
-This works the same, but does some NUnit additional set up, such as registering exception exclusions such as `NUnit.SuccessException`
+This also does some NUnit additional set up, such as registering exception exclusions such as `NUnit.SuccessException`
 
 This class requires an extra Nuget package (As I didn't want base BDTest to have a dependency on NUnit)
 Install via Nuget > `Install-Package BDTest.NUnit`
@@ -77,6 +60,6 @@ public class MyTests : BDTestBase
 ### Thread Safety Parallelization
 
 In order to keep all tests thread safe and have the ability to run all in parallel:
-- Use the `ContextBDTestBase<TestContext>`, `NUnitBDTestBase<TestContext>` base class OR `WithContext<TestContext>(...)` syntax as above
+- Use the `NUnitBDTestBase<TestContext>` base class OR `WithContext<TestContext>(...)` syntax as above
 - Do not use static variables/fields/properties in your tests - Store any state in your TestContext object.
 - Do not share fields/properties in your test class - Store any state in your TestContext object - Which the Context construction will take care of
