@@ -1,4 +1,4 @@
-If you want specific setup or teardown output to be included in your reports, you'll need to extend from one of the `BDTestBase` classes mentioned in this wiki, and use the methods below:
+If you want specific setup or teardown output for each test to be included in your reports, you'll need to extend from one of the `BDTestBase` classes mentioned in this wiki, and use the methods below:
 
 ```csharp
 [SetUp]
