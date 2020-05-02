@@ -45,3 +45,25 @@ This looks like:
 ```csharp
 .When(() => MyUpdateSteps.UpdateTheField(request => nameof(request.EmailAddress), newEmailAddress)).WithStepText(() => $"I call update customer with a new email address of '{newEmailAddress}'")
 ```
+
+#### Custom Model Converters
+
+If using Step Text (with parameters), we might want custom logic to turn our model into a string.
+For instance, we might receive a `Person` object.
+
+First we'd create a class implenting the interface `IStepTextStringConverter<Person>`
+We create our logic in the method `ConvertToString(Person t)`
+
+Then we add this class to the BDTestSettings
+
+`BDTestSettings.CustomStringConverters.Add(new PersonStringConverter ());`
+
+```csharp
+    public class PersonStringConverter : IStepTextStringConverter<Person>
+    {
+        public string ConvertToString(Person t)
+        {
+            return $"First Name: {t.firstName}\nLast Name: {t.lastName}";
+        }
+    }
+```
