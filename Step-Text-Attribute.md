@@ -63,7 +63,7 @@ Then we add this class to the BDTestSettings
     {
         public string ConvertToString(Person t)
         {
-            return $"First Name: {t.firstName}\nLast Name: {t.lastName}";
+            return $"First Name: {t.FirstName}\nLast Name: {t.LastName}";
         }
     }
 ```
