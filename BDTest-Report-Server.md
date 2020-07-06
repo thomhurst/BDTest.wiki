@@ -21,9 +21,12 @@ In your startup class call:
 That's it! Boot up your server! You should be able to navigate to the endpoint `/bdtest/report/test-runs` and see a UI with an empty test list.
 Right now we've set up no backing store, so everything sent to your report server is in memory. So if your server gets rebooted, then you'll lose your test data.
 
-If you want to persist your data somewhere, for me I chose Azure CosmosDB (But you can choose anywhere you like!), you need to create a class that implements the `IBDTestDataStore` interface. 
+If you want to persist your data somewhere, you need to create a class that implements the `IBDTestDataStore` interface. 
 
-You will have 4 methods to implement:
+You can choose anywhere you like for this. 
+For me, I chose Azure CosmosDB, which is a NoSQL database in Azure. It has a free tier, which is perfect for this, as the BDTest Server won't hammer the database, it just queries it every now and again, so has consumes very little resources.
+
+For the `IBDTestDataStore` interface, you will have 4 methods to implement:
 
 ```csharp
 Task StoreTestData(string id, BDTestOutputModel data);
