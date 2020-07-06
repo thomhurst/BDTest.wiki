@@ -61,6 +61,15 @@ That's it! You should have a report server with a persistent data store now.
 And now you need to host it somewhere. Azure has a free tier for App Services, so if you have an Azure account, create a new `App Service`, and register it using the free tier. (You can up this later if you need)
 Then in Visual Studio, you can right-click your ASP.NET Web App and click `Publish` - If you log into your Azure account, Visual Studio should be able to find your new App Service and publish straight to it.
 
+This is used by me and my team and work, and we didn't want a public-facing server that could expose the inner workings of our system in the test output.
+We didn't really see the URL getting out into the wider world, but best to be safe rather than sorry.
+Fortunately, with the wonder that is ASP.NET Core, we can register Authorization middlewares to protect the server from unintended use.
+
+We registered an Azure AD middleware, and thus only company employees in our active directory could view it, and it worked absolutely perfectly. If you weren't authenticated, you were challenged with the azure AD login screen.
+
+If you implement something like this, it's a nice little touch to have a "Hi, name!" message on your page.
+You can do this by creating a class that implements `IBDTestCustomHeaderLinksProvider` and registering it in the dependency injection, just like the data store. I'll provide an example of this also at the bottom of this post.
+
 CosmosBDTestDataStore Implementation:
 
 ```csharp
@@ -182,5 +191,27 @@ CosmosBDTestDataStore Implementation:
         [JsonProperty("id")]
         public string Id { get; } = "RecordDateTimeModels";
         public List<TestRunSummary> RecordDateTimeModels { get; set; }
+    }
+```
+
+IBDTestCustomHeaderLinksProvider class:
+```csharp
+    public class CustomHeaderLinks : IBDTestCustomHeaderLinksProvider
+    {
+        private readonly IHttpContextAccessor _httpContextAccessor;
+
+        public CustomHeaderLinks(IHttpContextAccessor httpContextAccessor)
+        {
+            _httpContextAccessor = httpContextAccessor;
+        }
+        
+        public List<CustomLinkData> GetCustomLinks()
+        {
+            var name = _httpContextAccessor.HttpContext.User.FindFirst("name").Value;
+            return new List<CustomLinkData>
+            {
+                new CustomLinkData($"Hi, {name}!", null)
+            };
+        }
     }
 ```
