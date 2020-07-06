@@ -2,6 +2,8 @@ I've written a BDTest Report Server as a way to persist test results, easily com
 
 The setup is a bit more involved, but it's not too difficult, trust me :)
 
+## Creating the ASP.NET Core Web App
+
 Firstly, create a .NET Core 3.1 Web App. Visual Studio should be able to create you one from a template. 
 
 Visual Studio > New Project > ASP.NET Core Web Application (C#)
@@ -20,6 +22,8 @@ In your startup class call:
 
 That's it! Boot up your server! You should be able to navigate to the endpoint `/bdtest/report/test-runs` and see a UI with an empty test list.
 Right now we've set up no backing store, so everything sent to your report server is in memory. So if your server gets rebooted, then you'll lose your test data.
+
+## Persistent Data
 
 If you want to persist your data somewhere, you need to create a class that implements the `IBDTestDataStore` interface. 
 
@@ -58,8 +62,12 @@ services.AddSingleton<IBDTestDataStore>(new CosmosBDTestDataStore("AccountEndpoi
 
 That's it! You should have a report server with a persistent data store now.
 
+## Hosting it
+
 And now you need to host it somewhere. Azure has a free tier for App Services, so if you have an Azure account, create a new `App Service`, and register it using the free tier. (You can up this later if you need)
 Then in Visual Studio, you can right-click your ASP.NET Web App and click `Publish` - If you log into your Azure account, Visual Studio should be able to find your new App Service and publish straight to it.
+
+## Protecting it
 
 This is used by me and my team and work, and we didn't want a public-facing server that could expose the inner workings of our system in the test output.
 We didn't really see the URL getting out into the wider world, but best to be safe rather than sorry.
@@ -70,7 +78,9 @@ We registered an Azure AD middleware, and thus only company employees in our act
 If you implement something like this, it's a nice little touch to have a "Hi, name!" message on your page.
 You can do this by creating a class that implements `IBDTestCustomHeaderLinksProvider` and registering it in the dependency injection, just like the data store. I'll provide an example of this also at the bottom of this post.
 
-CosmosBDTestDataStore Implementation:
+## Implementation Examples
+
+### CosmosBDTestDataStore Implementation
 
 ```csharp
     public class CosmosBDTestDataStore : IBDTestDataStore
@@ -194,7 +204,7 @@ CosmosBDTestDataStore Implementation:
     }
 ```
 
-IBDTestCustomHeaderLinksProvider class:
+### IBDTestCustomHeaderLinksProvider class
 ```csharp
     public class CustomHeaderLinks : IBDTestCustomHeaderLinksProvider
     {
