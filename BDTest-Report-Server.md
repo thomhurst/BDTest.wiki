@@ -153,7 +153,7 @@ You can do this by creating a class that implements `IBDTestCustomHeaderLinksPro
 
             // Only keep the last 100 records
             var recordsToSave = records
-                .OrderByDescending(record => record.DateTime)
+                .OrderByDescending(record => record.StartedAtDateTime)
                 .Take(100)
                 .ToList();
 
@@ -198,7 +198,7 @@ You can do this by creating a class that implements `IBDTestCustomHeaderLinksPro
                 // Ignored - Just means our collection that we initialised is still empty!
             }
 
-            return records.OrderByDescending(record => record.DateTime).ToArray();
+            return records.OrderByDescending(record => record.StartedAtDateTime).ToArray();
         }
     }
 
