@@ -19,7 +19,9 @@
    * [Step Text](Step-Text-Attribute)
    * [Test Information](Test-Information-Attribute)
 
-### Reports
+## Test Report Server
+
+### Legacy HTML Reports
  * [Generating Reports](Reports)
  * [Example Reports](Example-Reports)
  * [Persistent Data](Persistent-Data)
