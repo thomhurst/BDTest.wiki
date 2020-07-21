@@ -23,6 +23,6 @@ The purpose of this framework is to write tests in a behaviour driven manner. Th
 
 It is also to make tests fast, allowing automatic test context construction without worry of sharing or leaking state to other tests, which in turn should allow full parallelisation.
 
-One of the biggest benefits is that it produces a human-readable report that doesn't require the knowledge of code to be able to interpret.
+One of the biggest benefits is the accompanying report server. It gives you a pretty UI out of the box, and a way to keep test data and send it to team members with a URL. You can compare different test runs and it also gives you things like graphs so you can identify trends over time.
 
 Please use the sidebar in this wiki to explore the concepts and see how to get setup.
