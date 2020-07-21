@@ -19,6 +19,9 @@
    * [Step Text](Step-Text-Attribute)
    * [Test Information](Test-Information-Attribute)
 
+
+## Reports
+
 ### Test Report Server
  * [What is it?](BDTest-Report-Server)
  * [Creating the App](Creating-the-ASP.NET-Core-Web-App)
