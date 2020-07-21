@@ -19,7 +19,13 @@
    * [Step Text](Step-Text-Attribute)
    * [Test Information](Test-Information-Attribute)
 
-## Test Report Server
+### Test Report Server
+ * [What is it?](BDTest-Report-Server)
+ * [Creating the App](Creating-the-ASP.NET-Core-Web-App)
+ * [Persisting Server Data](Persisting-Server-Data)
+   * [Example Azure Storage Data Store](Azure-Storage-Example)
+ * [Hosting the Server](Hosting-the-Server)
+ * [Protecting-your-Server](Protecting-your-Server)
 
 ### Legacy HTML Reports
  * [Generating Reports](Reports)
