@@ -26,6 +26,9 @@
    * [Example Azure Storage Data Store](Azure-Storage-Example)
  * [Hosting the Server](Hosting-the-Server)
  * [Protecting-your-Server](Protecting-your-Server)
+ * Custom Links
+   * [Custom Header Links](Custom-Header-Links)
+   * [Custom Sidebar Links](Custom-Sidebar-Links)
 
 ### Legacy HTML Reports
  * [Generating Reports](Reports)
