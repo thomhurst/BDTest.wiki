@@ -10,3 +10,9 @@ It does the following:
 * More easily lets you visualise test results
 
 Try it out. This wiki will tell you how to get started!
+
+Summary:
+![Summary](https://i.imgur.com/xbEod6k.png)
+
+Trends Page:
+![Trends](https://i.imgur.com/CYvVqzB.png)
