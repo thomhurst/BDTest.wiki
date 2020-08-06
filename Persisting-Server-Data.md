@@ -34,7 +34,7 @@ Task<TestRunSummary[]> GetAllTestRunRecords();
 &nbsp;
 
 For me, I created an `AzureStorageDataStore` (See the bottom of this post for the implementation.)
-Once you have your implementation, you need to register it in the ASP.NET Dependency Injection framework, registering it under the IBDTestDataStore interface like so:
+Once you have your implementation, you need to register it in the ASP.NET Dependency Injection framework, registering it under the DataStore property of the options when calling `AddBdTestReportControllersAndViews`:
 ```csharp
             services
                 .AddControllersWithViews()
