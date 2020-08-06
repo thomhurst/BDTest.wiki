@@ -36,7 +36,12 @@ Task<TestRunSummary[]> GetAllTestRunRecords();
 For me, I created an `AzureStorageDataStore` (See the bottom of this post for the implementation.)
 Once you have your implementation, you need to register it in the ASP.NET Dependency Injection framework, registering it under the IBDTestDataStore interface like so:
 ```csharp
-services.AddSingleton<IBDTestDataStore, AzureStorageDataStore>();
+            services
+                .AddControllersWithViews()
+                .AddBdTestReportControllersAndViews(options =>
+                {
+                    options.DataStore = new AzureStorageDataStore();
+                });
 ```
 
 That's it! You should have a report server with a persistent data store now.
