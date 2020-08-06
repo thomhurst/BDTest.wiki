@@ -4,7 +4,7 @@ A use case I had was with my authentication, I had access to the user's name.
 
 It's a nice little touch to have a "Hi, name!" message on your page.
 
-You can do this by creating a class that implements `IBDTestCustomHeaderLinksProvider` and registering it in the options when calling the `AddBDTestControllersAndViews`, just like the data store.
+You can do this by creating a class that implements `IBDTestCustomHeaderLinksProvider` and registering it in the options when calling the `UseBDTestReportServer`, just like the data store.
 
 ```csharp
 public class CustomHeaderProvider : IBDTestCustomHeaderLinksProvider
