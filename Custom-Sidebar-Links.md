@@ -1,7 +1,7 @@
 Similar to the header links, you are able to add links to the left sidebar as well.
 
 The process is pretty much the same, however the interface you need to implement this time is instead `IBDTestCustomTabsProvider`
-And again, register this in the dependency injection in the startup class.
+And again, register this in the options when calling the `AddBDTestControllersAndViews`
 
 ```csharp
 public class CustomTabProvider : IBDTestCustomTabsProvider
