@@ -6,7 +6,7 @@ And again, register this in the options when calling the `AddBDTestControllersAn
 ```csharp
 public class CustomTabProvider : IBDTestCustomTabsProvider
     {
-        public IEnumerable<CustomLinkData> GetCustomLinks()
+        public IEnumerable<CustomLinkData> GetCustomLinks([AllowNull] BDTestOutputModel currentTestReport)
         {
             return new List<CustomLinkData>
             {
