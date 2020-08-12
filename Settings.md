@@ -30,12 +30,6 @@ BDTestSettings.PersistentResultsCompareStartTime = DateTime.Now.Subtract(TimeSpa
 BDTestSettings.JsonDataFilename = "API-TestData-Json.json";
 ```
 
-#### XmlDataFilename > Custom filename for the XML data file
-
-```csharp
-BDTestSettings.XmlDataFilename = "API-TestData-XML.xml";
-```
-
 #### TestTimesReportHtmlFilename > Custom filename for the 'Test Times' Report
 
 ```csharp
