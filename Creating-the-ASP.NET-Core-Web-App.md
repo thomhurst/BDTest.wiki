@@ -1,4 +1,4 @@
-Firstly, create a .NET Core 3.1 Web App. Visual Studio should be able to create you one from a template. 
+Firstly, create a .NET 5 Web App. Visual Studio should be able to create you one from a template. 
 
 Visual Studio > New Project > ASP.NET Core Web Application (C#)
 
