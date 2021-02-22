@@ -1,7 +1,7 @@
 If you want to persist your data somewhere, you need to create a class that implements the `IBDTestDataStore` interface. 
 
 You can choose anywhere you like for this. 
-For me, I chose Azure CosmosDB, which is a NoSQL database in Azure. It has a free tier, which is perfect for this, as the BDTest Server won't hammer the database, it just queries it every now and again, so has consumes very little resources.
+For me, I chose Azure Blob Storage.
 
 &nbsp;
 
@@ -10,7 +10,7 @@ For the `IBDTestDataStore` interface, you will have 4 methods to implement:
 ```csharp
 Task StoreTestData(string id, BDTestOutputModel data);
 ```
-- This is to store the data for a test result, and it should be stored using the given ID.
+- This is to store the data for a test result, and it should be stored using the given ID, as this is what we will use to retrieve it later.
 
 
 ```csharp
@@ -22,13 +22,15 @@ Task<BDTestOutputModel> GetTestData(string id);
 ```csharp
 Task StoreTestRunRecord(TestRunSummary testRunSummary);
 ```
-- This is to store a 'summary' of a test run. This is used to populate the Test Runs list.
+- This is to store a 'summary' of a test run. This is used to populate the Test Runs list. It's just a small piece of data, giving an overview of things like tests passed/failed, date+time, and any tags you've associated with that test run.
+This should be stored using the "RecordId" property: `testRunSummary.RecordId`
 
 
 ```csharp
 Task<TestRunSummary[]> GetAllTestRunRecords();
 ```
 - This is to get all of the test run summaries to display on the Test Runs list.
+E.g. if using SQL, you could do something like `select all where datetime within last 30 days` (pseudo-query)
 
 &nbsp;
 &nbsp;
