@@ -6,7 +6,7 @@
  * [Installation via NuGet](Installation)
  * [Example Project](Example-Project)
  * [Settings](Settings)
- * [Registering Exceptions](Registering-'Good'-Exceptions)
+ * [Registering Exceptions](Registering-'Custom'-Exceptions)
 
 ### Writing Tests
  * [Creating a high level test](Creating-a-high-level-test)
