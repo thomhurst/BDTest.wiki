@@ -5,8 +5,6 @@
 
  * [Installation via NuGet](Installation)
  * [Example Project](Example-Project)
- * [Settings](Settings)
- * [Registering Exceptions](Registering-'Custom'-Exceptions)
 
 ### Writing Tests
  * [Creating a high level test](Creating-a-high-level-test)
@@ -18,6 +16,8 @@
    * [Scenario Text](Scenario-Text-Attribute)
    * [Step Text](Step-Text-Attribute)
    * [Test Information](Test-Information-Attribute)
+ * [Settings](Settings)
+ * [Registering Exceptions](Registering-'Custom'-Exceptions)
 
 
 ## Reports
