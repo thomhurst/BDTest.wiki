@@ -12,7 +12,7 @@ In NUnit, that involves just having a class in your test assembly that looks lik
         public async Task SendBDTestReportServerData()
         {
             var uri = await BDTestReportServer.SendDataAndGetReportUriAsync(
-                new Uri("https://asos-cus-prof-bdtest-report-server.azurewebsites.net"));
+                new Uri("https://www.myexamplebdtestserver.com"));
 
             Console.WriteLine($"BDTest Report Server Results: {uri}");
         }
