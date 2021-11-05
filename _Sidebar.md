@@ -28,6 +28,7 @@
  * [Persisting Server Data](Persisting-Server-Data)
    * [Example Azure Storage Data Store](Azure-Storage-Example)
  * [Hosting the Server](Hosting-the-Server)
+ * [Sending Data to the Test Server](Sending-Data-to-the-Test-Server)
  * [Protecting-your-Server](Protecting-your-Server)
  * Custom Links
    * [Custom Header Links](Custom-Header-Links)
