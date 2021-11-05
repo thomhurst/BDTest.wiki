@@ -1,4 +1,4 @@
-If you want to persist your data somewhere, you need to create a class that implements the `IBDTestDataStore` interface. 
+To persist your data somewhere, you need to create a class that implements the `IBDTestDataStore` interface. 
 
 You can choose anywhere you like for this. 
 For me, I chose Azure Blob Storage.
