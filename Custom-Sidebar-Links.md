@@ -1,0 +1,17 @@
+Similar to the header links, you are able to add links to the left sidebar as well.
+
+The process is pretty much the same, however the interface you need to implement this time is instead `IBDTestCustomSidebarLinksProvider`
+And again, register this in the options when calling the `UseBDTestReportServer`
+
+```csharp
+public class CustomSidebarLinkProvider: IBDTestCustomSidebarLinksProvider
+    {
+        public IEnumerable<CustomLinkData> GetCustomLinks([AllowNull] BDTestOutputModel currentTestReport)
+        {
+            return new List<CustomLinkData>
+            {
+                new CustomLinkData("SauceLabs", new Uri("https://www.saucelabs.com"))
+            };
+        }
+    }
+```
