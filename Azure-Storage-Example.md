@@ -36,8 +36,8 @@
             
             await foreach (var blobItem in _testRunSummariesContainer.GetBlobsAsync())
             {
-                // Keep only the last 90 days
-                if (blobItem.Properties.CreatedOn < DateTimeOffset.UtcNow - TimeSpan.FromDays(90))
+                // Keep only the last 30 days
+                if (blobItem.Properties.CreatedOn < DateTimeOffset.UtcNow - TimeSpan.FromDays(30))
                 {
                     await DeleteBlobItem(blobItem);
                 }
