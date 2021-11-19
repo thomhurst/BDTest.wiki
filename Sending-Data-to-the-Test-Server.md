@@ -1,3 +1,11 @@
+Note: Only tests run via the BDTest syntax will be sent to the test report server.
+```csharp
+Given(...)
+.When(...)
+.Then(...)
+.BDTest();
+```
+
 At the end of all of your tests being run, you need to call the static method `BDTestReportServer.SendDataAndGetReportUriAsync(Uri)`
 
 That's it!
