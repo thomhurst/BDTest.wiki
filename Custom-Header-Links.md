@@ -22,3 +22,12 @@ public class CustomHeaderProvider : IBDTestCustomHeaderLinksProvider
         }
     }
 ```
+
+```csharp
+app.UseBDTestReportServer(options =>
+{
+    ...
+    options.CustomHeaderLinksProvider = new CustomHeaderProvider();
+    ...
+});
+```
