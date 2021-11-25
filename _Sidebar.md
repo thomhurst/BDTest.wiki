@@ -33,6 +33,8 @@
  * Custom Links
    * [Custom Header Links](Custom-Header-Links)
    * [Custom Sidebar Links](Custom-Sidebar-Links)
+   * [User Personalisation](User-Personalisation)
+   * [Hooking into incoming Test Data](Hooking-into-incoming-Test-Data)
 
 ### Legacy HTML Reports
  * [Generating Reports](Reports)
