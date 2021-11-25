@@ -26,11 +26,11 @@ An example is below. This is working in conjunction with the Microsoft AAD authe
 ```
 
 And in startup, make sure to add:
-```
-            app.UseBDTestReportServer(options =>
-            {
-                ...
-                options.UserPersonalizer = new UserPersonaliser();
-                ...
-            });
+```csharp
+app.UseBDTestReportServer(options =>
+{
+    ...
+    options.UserPersonalizer = new UserPersonaliser();
+    ...
+});
 ```
