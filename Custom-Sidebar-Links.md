@@ -10,7 +10,7 @@ public class CustomSidebarLinkProvider: IBDTestCustomSidebarLinksProvider
         {
             return new List<CustomLinkData>
             {
-                new CustomLinkData("SauceLabs", new Uri("https://www.saucelabs.com"))
+                new CustomLinkData("Some Link", new Uri("https://www.tomlonghurst.com"))
             };
         }
     }
