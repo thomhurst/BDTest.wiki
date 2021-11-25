@@ -53,12 +53,14 @@
             return testRunSummaries.ToArray();
         }
 
-        private async Task DeleteBlobItem(BlobItem blobItem)
+        public Task DeleteTestData(string id)
         {
-            await Task.WhenAll(
-                _testRunSummariesContainer.DeleteBlobIfExistsAsync(blobItem.Name),
-                _testDataContainer.DeleteBlobIfExistsAsync(blobItem.Name)
-                );
+            return _testDataContainer.DeleteBlobIfExistsAsync(id);
+        }
+
+        public Task DeleteTestRunRecord(string id)
+        {
+            return _testRunSummariesContainer.DeleteBlobIfExistsAsync(id);
         }
 
         public Task StoreTestData(string id, BDTestOutputModel data)
@@ -69,6 +71,14 @@
         public Task StoreTestRunRecord(TestRunSummary testRunSummary)
         {
             return _testRunSummariesContainer.GetBlockBlobClient(testRunSummary.RecordId).UploadAsync(testRunSummary.AsStream());
+        }
+
+        private async Task DeleteBlobItem(BlobItem blobItem)
+        {
+            await Task.WhenAll(
+                DeleteTestRunRecord(blobItem.Name),
+                DeleteTestData(blobItem.Name)
+            );
         }
     }
 ```
