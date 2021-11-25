@@ -6,9 +6,7 @@ Given(...)
 .BDTest();
 ```
 
-At the end of all of your tests being run, you need to call the static method `BDTestReportServer.SendDataAndGetReportUriAsync(Uri)`
-
-There is also a static class `BDTestSettings` with some static properties that it is recommended you populate, as these will be sent with your test results to help you distinguish test results.
+At the end of all of your tests being run, you need to call the static method `BDTestReportServer.SendDataAndGetReportUriAsync(Uri, BDTestRunDescriptor)`
 
 That's it!
 
@@ -21,14 +19,16 @@ In NUnit, that involves just having a class in your test assembly that looks lik
         [OneTimeTearDown]
         public async Task SendBDTestReportServerData()
         {
-            BDTestSettings.Tag = "API Acceptance Tests";
-            BDTestSettings.Branch = GetCurrentBranchName(); //Can get your build server to pass this in as an EnvironmentVariable;
-            BDTestSettings.Environment = "Pre-Production";
+            var reportUri = await BDTestReportServer.SendDataAndGetReportUriAsync(
+                        new Uri("https://myexamplebdtestserver.com"),
+                        new BDTestRunDescriptor
+                        {
+                            Tag = "API Acceptance Tests",
+                            BranchName = GetCurrentBranchName(), // Can get your build server to pass this in as an EnvironmentVariable;
+                            Environment = "Pre-Production"
+                        });
 
-            var uri = await BDTestReportServer.SendDataAndGetReportUriAsync(
-                new Uri("https://www.myexamplebdtestserver.com"));
-
-            Console.WriteLine($"BDTest Report Server Results: {uri}");
+            Console.WriteLine($"BDTest Report Server Results: {reportUri}");
         }
     }
 ```
