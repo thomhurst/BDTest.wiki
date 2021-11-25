@@ -19,3 +19,13 @@ public class CustomSidebarLinkProvider: IBDTestCustomSidebarLinksProvider
         }
     }
 ```
+
+And in startup, make sure to add:
+```csharp
+app.UseBDTestReportServer(options =>
+{
+    ...
+    options.CustomSidebarLinkProvider = new CustomSidebarLinkProvider();
+    ...
+});
+```
