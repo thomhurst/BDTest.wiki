@@ -21,7 +21,7 @@ public void SetName(string firstName, string lastName)
     ...
 }
 
-public async Task TestSetName() 
+public async Task TestSetName()
 {
     await Given(() => SetName("Tom", "Longhurst")) // StepText should equal "Given my name is Tom Longhurst"
     .When(() => SetName("Tom", "Longhurst")) // StepText should equal "When my name is Tom Longhurst"
