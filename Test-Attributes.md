@@ -1,3 +1,5 @@
+> Examples below use asynchronous execution, supported by current releases and required by the next major release. See [the migration guide](Migrating-to-async-only-execution).
+
 These attributes will be used for constructing your reports and producing human readable output.
 
 #### StoryText
@@ -21,13 +23,13 @@ Annotate your tests with a `[ScenarioText]` attribute
 ```csharp
 [Test]
 [ScenarioText("Custom Scenario")]
-public void Test1()
+public async Task Test1()
 {
-    Given(() => Action1())
+    await Given(() => Action1())
         .When(() => Action2())
         .Then(() => Action3())
         .And(() => Action4())
-        .BDTest();
+        .BDTestAsync();
 }
 ```
 
@@ -54,12 +56,12 @@ public void SetName(string firstName, string lastName)
     ...
 }
 
-public void TestSetName() 
+public async Task TestSetName() 
 {
-    Given(() => SetName("Tom", "Longhurst")) // StepText should equal "Given my name is Tom Longhurst"
+    await Given(() => SetName("Tom", "Longhurst")) // StepText should equal "Given my name is Tom Longhurst"
     .When(() => SetName("Tom", "Longhurst")) // StepText should equal "When my name is Tom Longhurst"
     .Then(() => SetName("Tom", "Longhurst")) // StepText should equal "Then my name is Tom Longhurst"
-    .And(() => SetName("Tom", "Longhurst")) // StepText should equal "And my name is Tom Longhurst"
+    .And(() => SetName("Tom", "Longhurst")); // StepText should equal "And my name is Tom Longhurst"
 }
 ```
 

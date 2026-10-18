@@ -1,3 +1,5 @@
+> Examples below use asynchronous execution, supported by current releases and required by the next major release. See [the migration guide](Migrating-to-async-only-execution).
+
 ## Test Context
 BDTest will take care of your test context objects for you.
 Tests will have a context constructed for each test, and they will not be visible to other tests.
@@ -26,12 +28,12 @@ Install via Nuget > `Install-Package BDTest.NUnit`
     public class TestsUsingNUnitBaseWithContext : NUnitBDTestBase<TestContext>
     {
         [Test]
-        public void Test1()
+        public async Task Test1()
         {
-            Given(() => Action1(Context))
+            await Given(() => Action1(Context))
                 .When(() => Action2(Context))
                 .Then(() => Action3(Context))
-                .BDTest();
+                .BDTestAsync();
         }
     }
 ```
@@ -44,12 +46,12 @@ Construction of your TestContext using lambda syntax
 public class MyTests : BDTestBase
 {
     [Test]
-    public void Test1() {
-        WithContext<TestContext>(context =>
+    public async Task Test1() {
+        await WithContext<TestContext>(context =>
             Given(() => Action1(context))
             .When(() => Action2(context))
             .Then(() => Action3(context))
-            .BDTest()
+            .BDTestAsync()
         );
     }
 }

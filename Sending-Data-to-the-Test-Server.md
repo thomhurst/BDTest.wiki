@@ -1,9 +1,11 @@
+> Examples below use asynchronous execution, supported by current releases and required by the next major release. See [the migration guide](Migrating-to-async-only-execution).
+
 Note: Only tests run via the BDTest syntax will be sent to the test report server.
 ```csharp
-Given(...)
+await Given(...)
 .When(...)
 .Then(...)
-.BDTest();
+.BDTestAsync();
 ```
 
 At the end of all of your tests being run, you need to call the static method `BDTestReportServer.SendDataAndGetReportUriAsync(Uri, BDTestRunDescriptor)`

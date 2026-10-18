@@ -21,12 +21,12 @@ public void SetName(string firstName, string lastName)
     ...
 }
 
-public void TestSetName() 
+public async Task TestSetName() 
 {
-    Given(() => SetName("Tom", "Longhurst")) // StepText should equal "Given my name is Tom Longhurst"
+    await Given(() => SetName("Tom", "Longhurst")) // StepText should equal "Given my name is Tom Longhurst"
     .When(() => SetName("Tom", "Longhurst")) // StepText should equal "When my name is Tom Longhurst"
     .Then(() => SetName("Tom", "Longhurst")) // StepText should equal "Then my name is Tom Longhurst"
-    .And(() => SetName("Tom", "Longhurst")) // StepText should equal "And my name is Tom Longhurst"
+    .And(() => SetName("Tom", "Longhurst")); // StepText should equal "And my name is Tom Longhurst"
 }
 ```
 

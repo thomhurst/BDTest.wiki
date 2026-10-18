@@ -11,6 +11,7 @@
  * [Test Context Setup](Test-Context-Setup)
  * [Steps Classes](Steps-Classes)
  * [Asynchronous Steps](Asynchronous-Steps)
+ * [Migrating to async-only execution](Migrating-to-async-only-execution)
  * Test Attributes
    * [Story Text](Story-Text-Attribute)
    * [Scenario Text](Scenario-Text-Attribute)
