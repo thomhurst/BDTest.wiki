@@ -4,6 +4,7 @@
 ### How to Setup
 
  * [Installation via NuGet](Installation)
+ * [Using xUnit v3 (next major release)](Using-xUnit-v3)
  * [Example Project](Example-Project)
 
 ### Writing Tests
